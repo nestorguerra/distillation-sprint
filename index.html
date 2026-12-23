@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Distillation Sprint</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Sacamos cómo hace tu equipo un proceso, lo escribimos y dejamos que una máquina lo repita.">
+<link rel="canonical" href="https://nestorguerra.github.io/distillation-sprint/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#110c24">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="NCompany">
+<meta property="og:title" content="Distillation Sprint">
+<meta property="og:description" content="Sacamos cómo hace tu equipo un proceso, lo escribimos y dejamos que una máquina lo repita.">
+<meta property="og:url" content="https://nestorguerra.github.io/distillation-sprint/">
+<meta property="og:image" content="https://nestorguerra.github.io/distillation-sprint/portada.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Distillation Sprint, sobre una espiral de esferas naranjas, azules y malva">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@400..800&family=Geist+Mono:wght@400..600&display=swap">
+<style>
+/* Marca: guía N Company 2023. Tinta, papel, naranja, azul y malva; Syne y una mono. */
+:root{color-scheme:light;--ink:#110c24;--paper:#eaeae3;--orange:#ff9f1c;--blue:#7494ea;--mauve:#a27e8e;--g:max(22px,5vw);--top:clamp(84px,13vh,128px)}
+*{box-sizing:border-box;min-width:0;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--ink);color:var(--paper);font:400 clamp(16px,1.15vw,19px)/1.6 "Geist Mono",ui-monospace,Menlo,monospace;overflow-x:clip;-webkit-font-smoothing:antialiased}
+#gl{position:fixed;inset:0;width:100%;height:100vh;height:100lvh;display:block}
+main{position:relative}
+a{color:inherit}
+h1,h2,h3,.xl{font-family:Syne,"Arial Black",system-ui,sans-serif;text-wrap:balance;letter-spacing:-.02em}
+h1{font-weight:800;font-size:clamp(43px,7.9vw,150px);line-height:.93}
+h2{font-weight:700;font-size:clamp(33px,4.7vw,86px);line-height:1.02}
+h3{font-weight:700;font-size:clamp(32px,4.4vw,78px);line-height:1.02}
+p{max-width:43ch;text-wrap:pretty}
+.big{font-family:Syne,system-ui,sans-serif;font-weight:600;font-size:clamp(20px,1.95vw,34px);line-height:1.3;max-width:27em}
+.small{font-size:14px;opacity:.8}
+
+/* Escenas */
+section{position:relative}
+.ink{color:var(--paper);--bg:var(--ink)}.paper{color:var(--ink);--bg:var(--paper)}.blue{color:var(--ink);--bg:var(--blue)}.mauve{color:var(--ink);--bg:var(--mauve)}.orange{color:var(--ink);--bg:var(--orange)}
+.nogl section{background:var(--bg)}
+.beat{position:relative;min-height:calc(var(--h,100)*1vh);padding:0 var(--g)}
+.pin{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:center;padding-block:var(--top) 9vh}
+.half{width:min(47%,860px);display:grid;gap:clamp(18px,2.6vh,30px)}
+.step{display:flex;align-items:center;gap:18px;font-size:clamp(18px,1.5vw,24px)}
+.pill{font:500 clamp(14px,1.05vw,17px)/1 Syne,system-ui,sans-serif;text-transform:uppercase;border:1.5px solid;border-radius:99px;padding:.62em 1.1em .56em}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;border-radius:99px;border:1.5px solid currentColor;font:600 17px/1 Syne,system-ui,sans-serif;text-decoration:none;cursor:pointer;background:none;color:inherit;transition:background .2s,color .2s,border-color .2s}
+.btn.full{background:var(--orange);border-color:var(--orange);color:var(--ink)}
+.btn:hover{background:var(--paper);border-color:var(--paper);color:var(--ink)}
+.paper .btn:hover,.orange .btn:hover{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+:focus-visible{outline:3px solid var(--orange);outline-offset:4px;border-radius:6px}
+.orange :focus-visible{outline-color:var(--ink)}
+
+/* Cabecera y guía lateral */
+header{position:fixed;z-index:5;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:20px var(--g);color:var(--paper);pointer-events:none;transition:color .25s,transform .35s}
+header.fuera{transform:translateY(-110%)}
+header:focus-within{transform:none}
+header a{pointer-events:auto}
+header svg{display:block;width:clamp(148px,13.5vw,210px);height:auto}
+header .btn{min-height:44px;padding:0 20px;font-size:15px}
+header.dark .btn:hover{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+#rail{position:fixed;z-index:4;right:14px;top:50%;transform:translateY(-50%);display:grid;color:var(--paper);transition:color .25s}
+#rail a{display:flex;justify-content:flex-end;align-items:center;gap:12px;height:30px;padding:0 8px;text-decoration:none;font:600 14px/1 Syne,system-ui,sans-serif}
+#rail i{width:9px;height:9px;border-radius:50%;background:currentColor;opacity:.55;transition:transform .3s,opacity .3s}
+#rail span{opacity:0;transition:opacity .2s;pointer-events:none;background:var(--ink);color:var(--paper);padding:7px 11px;border-radius:99px}
+#rail a:hover span,#rail a:focus-visible span{opacity:1}
+#rail a.on i{transform:scale(2);opacity:1}
+
+/* Portada */
+#b-hero .in{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding-block:var(--top) 8vh;gap:clamp(18px,3vh,32px)}
+#b-hero h1 span{display:block;width:fit-content}
+h2,h3,p{width:fit-content}
+#b-hero .row{display:flex;flex-wrap:wrap;gap:24px 48px;align-items:flex-end;justify-content:space-between}
+
+/* Frases en esferas */
+.vh{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center}
+#b-notas{padding-block:12vh 16vh}
+.balls{display:grid;grid-template-columns:repeat(12,1fr);margin-top:5vh;list-style:none;padding:0}
+.balls li{aspect-ratio:1;border-radius:50%;display:flex;flex-direction:column;justify-content:center;gap:.9em;text-align:center;align-items:center;padding:11%;will-change:transform}
+.balls b{font:700 clamp(20px,1.95vw,33px)/1.14 Syne,system-ui,sans-serif;text-wrap:balance}
+.balls span{font-size:14px;line-height:1.35}
+.balls li:nth-child(1){grid-column:1/6;background:radial-gradient(circle at 32% 24%,#4a4270,#1d1638 46%,var(--ink) 78%);color:var(--paper)}
+.balls li:nth-child(2){grid-column:6/10;margin-top:24%;background:radial-gradient(circle at 32% 24%,#c3d2fb,var(--blue) 52%,#5c7ad0 100%)}
+.balls li:nth-child(3){grid-column:9/13;margin-top:-6%;background:radial-gradient(circle at 32% 24%,#ffd394,var(--orange) 52%,#e98a06 100%)}
+
+/* Titular partido de la guía: palabras a los extremos y hueco en medio */
+.split{width:100%;justify-content:center;gap:2vh}
+.split div{display:flex;justify-content:space-between;gap:16vw;white-space:nowrap;font-family:Syne,system-ui,sans-serif;font-weight:800;font-size:clamp(30px,4.3vw,88px);line-height:1.02;letter-spacing:-.02em}
+
+/* Recoger */
+#p-fuentes{display:grid;grid-template-columns:minmax(0,43fr) minmax(0,57fr);gap:4vw;align-items:center}
+.src{display:grid;grid-template-columns:repeat(3,1fr);gap:0 3vw;justify-items:center;text-align:center;list-style:none;padding:0}
+.src i{display:block;height:19vh;width:19vh;max-width:100%}
+.src b{display:block;font:700 clamp(16px,1.4vw,23px)/1.15 Syne,system-ui,sans-serif;margin-top:12px}
+.src span{font-size:clamp(14px,1vw,16px);line-height:1.35;display:block;margin-top:4px}
+.sink{margin-top:7vh;display:flex;flex-direction:column;align-items:center;text-align:center}
+.sink i{display:block;width:27vh;height:27vh}
+.sink b{font:700 clamp(16px,1.4vw,23px)/1.15 Syne,system-ui,sans-serif;margin-top:12px}
+.chat{display:grid;gap:12px;list-style:none;padding:0;margin-top:6px;max-width:600px}
+.chat li{width:fit-content;max-width:88%;padding:.75em 1.25em;border-radius:1.6em;line-height:1.42}
+.chat .ia{background:var(--ink);color:var(--paper);border-bottom-left-radius:.3em}
+.chat .tu{background:var(--orange);justify-self:end;border-bottom-right-radius:.3em}
+
+/* Mapa */
+#p-mapa{justify-content:space-between}
+.nodes{display:grid;grid-template-columns:repeat(6,1fr);gap:0 1.4vw;list-style:none;padding:0}
+.nodes li{text-align:center;display:flex;flex-direction:column;align-items:center}
+.nodes li:nth-child(even){margin-top:13vh}
+.nodes i{display:block;width:min(100%,21vh);aspect-ratio:1}
+.nodes b{font:700 clamp(16px,1.4vw,23px)/1.15 Syne,system-ui,sans-serif;margin-top:12px}
+.nodes span{font-size:clamp(14px,.98vw,16px);line-height:1.35;margin-top:5px}
+.foot{display:flex;flex-wrap:wrap;gap:8px 36px;justify-content:space-between;align-items:baseline}
+.foot p{max-width:none}
+
+/* Piezas */
+.pz{display:flex;flex-direction:column;justify-content:center;min-height:92vh}
+.pz .half{width:min(40%,640px)}
+
+/* Taller */
+#p-min{gap:10vh}
+.mins{display:grid;grid-template-columns:30fr 60fr 45fr 45fr 30fr 30fr;gap:2.6vw;list-style:none;padding:0}
+.mins i{display:block;aspect-ratio:var(--c)/5}
+.mins b{display:block;font:700 clamp(17px,1.5vw,25px)/1.1 Syne,system-ui,sans-serif;margin-top:16px}
+.mins em{font-style:normal;display:block;font-size:clamp(14px,1vw,16px);margin-top:6px}
+.mins span{font-size:clamp(14px,1vw,16px);line-height:1.4;display:block;margin-top:2px}
+
+/* Ambición */
+.qs{list-style:none;padding:0;border-top:1.5px solid;margin-top:4px}
+.qs li{font:600 clamp(20px,2vw,34px)/1.2 Syne,system-ui,sans-serif;padding:.62em 0;border-bottom:1.5px solid}
+
+/* Prompt */
+#b-prompt{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:5vw;align-items:center;padding-block:16vh}
+#b-prompt .half{width:auto}
+pre{background:var(--paper);color:var(--ink);padding:clamp(20px,2.4vw,40px);font:400 clamp(14px,1.02vw,17px)/1.6 "Geist Mono",ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;border-radius:28px}
+
+/* Ventana N */
+#p-zoom{padding:0;overflow:hidden}
+#win{position:absolute;inset:0;width:100%;height:100%}
+#hoy,#man{position:absolute;left:var(--g);top:13vh;max-width:none}
+#hoy{color:var(--ink)}
+#b-fin{padding-block:var(--top) 5vh;display:flex;flex-direction:column;justify-content:space-between;gap:9vh}
+#b-fin .mail{font:600 clamp(20px,2vw,32px)/1.2 Syne,system-ui,sans-serif;text-underline-offset:.2em}
+footer{display:flex;flex-wrap:wrap;gap:14px 40px;justify-content:space-between;align-items:center;font-size:15px}
+footer svg{width:200px;height:auto;display:block}
+footer nav{display:flex;flex-wrap:wrap;gap:6px 28px}
+footer nav a{min-height:44px;display:inline-flex;align-items:center;text-underline-offset:.25em}
+
+@media(max-width:900px){
+ #rail{display:none}
+ h1{font-size:clamp(32px,10.3vw,92px)}
+ h2,h3{font-size:clamp(29px,8.6vw,60px)}
+ .pin{padding-block:88px 40px}
+ .half,.pz .half{width:100%}
+ .low{justify-content:flex-end;padding-bottom:9vh}
+ #b-hero .in{padding-bottom:7vh}
+ .balls{display:grid;gap:0}
+ .balls li{width:min(78vw,400px)}
+ .balls li:nth-child(1){grid-column:1/-1;justify-self:start}
+ .balls li:nth-child(2){grid-column:1/-1;justify-self:end;margin-top:-6vw}
+ .balls li:nth-child(3){grid-column:1/-1;justify-self:start;margin-top:-6vw}
+ .balls b{font-size:clamp(20px,5.6vw,28px)}
+ .split{justify-content:space-between;padding-block:15vh 13vh}
+ .split div{flex-direction:column;gap:0;font-size:clamp(28px,9.8vw,74px)}
+ .split div+div{text-align:right}
+ #p-fuentes{grid-template-columns:minmax(0,1fr);align-content:space-between;gap:12px}
+ #p-fuentes .half{gap:12px}
+ .src i{height:11vh;width:11vh}.src b{margin-top:6px;font-size:15px}
+ .sink{margin-top:5vh}.sink i{width:16vh;height:16vh}
+ .nodes{grid-template-columns:repeat(3,1fr);gap:14px 10px;margin-top:2vh}
+ .nodes li:nth-child(even){margin-top:0}.nodes li:nth-child(3n+2){margin-top:5vh}
+ .nodes i{width:min(100%,12vh)}.nodes b{font-size:15px;margin-top:8px}
+ .mins{grid-template-columns:minmax(0,1fr);gap:11px}
+ .mins i{aspect-ratio:30/var(--r)}
+ .mins b{display:inline-block;margin:5px 8px 0 0}.mins em{display:inline}.mins span{margin:0}
+ #b-prompt{grid-template-columns:minmax(0,1fr);gap:32px;padding-block:14vh}
+}
+@media(max-width:900px) and (max-height:700px){.src span{display:none}.mins span{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+.nogl #man{position:static;color:var(--ink)}.nogl #hoy{position:static}.nogl #win{display:none}.nogl #p-zoom{background:var(--paper);display:grid;align-content:center}
+</style>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<header id="cab">
+ <a href="#inicio" aria-label="NCompany, ir al inicio"><svg viewBox="0 0 1452 142" aria-hidden="true"><path d="M200 101.70C200 101.70 187.62 110.24 172.49 101.25L31.32 5.63C28.79 3.91 25.81 3.00 22.76 3.00H4.00C2.94 3.00 1.92 3.42 1.17 4.17C0.42 4.92 0 5.94 0 7.00V39.36C16 32.44 25.09 40.03 35.64 46.85L169.39 137.12C171.90 138.82 174.87 139.72 177.91 139.72H195.99C197.05 139.72 198.07 139.30 198.82 138.55C199.57 137.80 200 136.78 200 135.72V101.70Z" fill="currentColor"/><path d="M0 108.79L35.22 132.39C35.93 132.87 36.48 133.57 36.76 134.38C37.05 135.19 37.07 136.07 36.82 136.89C36.57 137.71 36.05 138.43 35.36 138.94C34.66 139.45 33.82 139.72 32.96 139.72H4.03C2.96 139.72 1.93 139.30 1.18 138.55C0.42 137.80 0 136.78 0 135.72V108.79Z" fill="currentColor"/><path d="M200 34.93L162.77 10.23C162.05 9.75 161.51 9.07 161.23 8.27C160.94 7.47 160.92 6.60 161.17 5.79C161.43 4.98 161.94 4.27 162.63 3.77C163.32 3.27 164.16 3.00 165.03 3.00H195.96C197.03 3.00 198.06 3.41 198.81 4.15C199.57 4.90 200 5.90 200 6.95V34.93Z" fill="currentColor"/><path d="M292.74 29.64C301.48 26.06 311.63 24.26 323.18 24.26C332.48 24.26 340.52 25.39 347.28 27.64C353.51 29.57 359.19 32.93 363.88 37.45C368.16 41.71 371.32 46.97 373.07 52.75H400.98C399.85 41.64 396.04 32.18 389.56 24.37C383.08 16.56 374.23 10.55 363.03 6.33C351.83 2.11 338.54 0.00 323.18 0.00C311.30 -0.11 299.45 1.41 287.99 4.54C278.04 7.22 268.70 11.81 260.50 18.04C252.88 23.95 246.76 31.58 242.64 40.30C238.41 49.16 236.30 59.50 236.30 71.31C236.30 83.13 238.41 93.43 242.64 102.22C246.76 110.88 252.88 118.44 260.50 124.27C268.71 130.43 278.05 134.95 287.99 137.56C299.46 140.62 311.30 142.11 323.18 141.99C338.54 141.99 351.79 139.95 362.93 135.87C374.06 131.79 382.86 125.89 389.35 118.15C395.83 110.41 399.71 101.06 400.98 90.09H373.07C371.12 95.67 367.90 100.73 363.67 104.86C358.98 109.31 353.34 112.62 347.18 114.56C340.48 116.81 332.48 117.94 323.18 117.94C311.63 117.94 301.48 116.14 292.74 112.56C284.00 108.97 277.24 103.73 272.45 96.84C267.66 89.95 265.26 81.44 265.26 71.31C265.26 61.05 267.66 52.43 272.45 45.47C277.24 38.50 284.00 33.23 292.74 29.64Z" fill="currentColor"/><path d="M546.46 8.55C533.63 2.85 518.06 0.00 499.74 0.00C481.56 0.00 466.02 2.85 453.13 8.55C440.23 14.24 430.37 22.37 423.53 32.91C416.69 43.46 413.28 56.19 413.28 71.10C413.28 85.87 416.70 98.53 423.53 109.08C430.36 119.62 440.23 127.75 453.13 133.44C466.02 139.14 481.56 141.99 499.74 141.99C518.06 141.99 533.63 139.14 546.46 133.44C559.28 127.75 569.11 119.62 575.95 109.08C582.78 98.53 586.20 85.87 586.20 71.10C586.20 56.19 582.78 43.46 575.95 32.91C569.11 22.37 559.28 14.24 546.46 8.55ZM549.52 97.26C544.51 104.27 537.52 109.63 529.44 112.66C520.91 116.04 511.01 117.73 499.74 117.73C488.60 117.73 478.67 116.04 469.93 112.66C461.71 109.68 454.57 104.32 449.43 97.26C444.49 90.37 442.03 81.65 442.03 71.10C442.03 60.55 444.49 51.83 449.43 44.94C454.59 37.87 461.72 32.48 469.93 29.43C478.67 25.99 488.60 24.27 499.74 24.26C511.01 24.26 520.91 25.99 529.44 29.43C537.51 32.53 544.49 37.92 549.52 44.94C554.38 51.83 556.82 60.55 556.82 71.10C556.82 81.65 554.38 90.37 549.52 97.26Z" fill="currentColor"/><path d="M705.44 114.91L633.87 2.74H605.75V139.25H633.87V52.84L689.89 139.25H721.38L777.40 52.47V139.25H805.52V2.74H777.40L705.44 114.91Z" fill="currentColor"/><path d="M971.11 49.79C971.11 41.49 969.70 34.39 966.88 28.48C964.20 22.76 960.18 17.76 955.15 13.93C949.90 10.01 943.94 7.15 937.60 5.49C930.60 3.62 923.39 2.70 916.14 2.74H831.37V139.25H859.49V94.94H916.14C923.37 94.99 930.57 94.17 937.60 92.51C943.90 91.07 949.86 88.42 955.15 84.71C960.18 81.09 964.21 76.26 966.88 70.68C969.7 64.91 971.10 57.95 971.11 49.79ZM936.44 66.56C932.07 70.57 926.15 72.58 918.68 72.58H859.49V26.80H918.68C926.15 26.80 932.07 28.76 936.44 32.70C940.80 36.64 942.99 42.34 942.99 49.79C942.99 56.97 940.81 62.56 936.44 66.56Z" fill="currentColor"/><path d="M1026.14 2.74L961.87 139.25H992.31L1005.81 109.50H1077.22L1090.82 139.25H1121.48L1056.58 2.74H1026.14ZM1016.44 86.08L1041.38 31.10L1066.52 86.08L1016.44 86.08Z" fill="currentColor"/><path d="M1263 102.67L1161.32 2.74H1133.2V139.25H1161.32V40.09L1263 139.25H1291.12V2.74H1263V102.67Z" fill="currentColor"/><path d="M1419.01 2.74L1377.71 70.61L1335.72 2.74H1303.16L1363.2 96.21V139.25H1391.53V96.21L1451.56 2.74H1419.01Z" fill="currentColor"/></svg></a>
+ <a class="btn" href="#contacto">¿Hablamos?</a>
+</header>
+<nav id="rail" aria-label="Partes de la página"></nav>
+
+<main>
+<section id="inicio" class="ink" data-n="Inicio">
+ <div class="beat" id="b-hero" style="--h:165">
+  <div class="in">
+   <h1><span>Distillation</span><span>Sprint</span></h1>
+   <div class="row">
+    <p class="big">Sacamos cómo hace tu equipo un proceso, lo escribimos y dejamos que una máquina lo repita.</p>
+    <div class="acts"><a class="btn full" href="#destilar">Ver cómo funciona</a></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="saber" class="paper" data-n="El problema">
+ <div class="beat" id="b-head" style="--h:140">
+  <div class="pin low"><div class="half">
+   <h2>Lo que sabe hacer tu negocio vive en la cabeza de tu gente.</h2>
+   <p class="big">Y nadie lo ha escrito.</p>
+  </div></div>
+ </div>
+ <div class="beat" id="b-notas">
+  <h2>Esto nunca sale en el manual.</h2>
+  <ul class="balls">
+   <li data-v=".05"><b>Con esta compañía, mejor llamar antes de las doce.</b><span>Pegado en un monitor</span></li>
+   <li data-v="-.12"><b>Si falta un dato, no mando un correo. Llamo.</b><span>Dicho al pasar</span></li>
+   <li data-v=".16"><b>Este cliente dice que sí a todo. Repásalo dos veces.</b><span>En el margen de una carpeta</span></li>
+  </ul>
+  <p class="small">Ejemplos inventados.</p>
+ </div>
+</section>
+
+<section id="destilar" class="ink" data-n="La idea">
+ <div class="beat" id="b-gota" style="--h:135">
+  <div class="pin low"><div class="half">
+   <h2>Sacar cómo se hace, escribirlo y dejar que una máquina lo repita.</h2>
+   <p>Un proceso entra como lo cuenta la gente: con atajos, excepciones y manías. Sale limpio, escrito y listo para ejecutarse.</p>
+  </div></div>
+ </div>
+ <div class="beat" id="b-split" style="--h:165">
+  <h2 class="pin split" aria-label="Se destila el proceso. No a la persona."><div aria-hidden="true"><span>Se destila</span><span>el proceso.</span></div><div aria-hidden="true"><span>No a</span><span>la persona.</span></div></h2>
+ </div>
+</section>
+
+<section id="recoger" class="blue" data-n="1. Recoger">
+ <div class="beat" id="b-fuentes" style="--h:175">
+  <div class="pin" id="p-fuentes">
+   <div class="half" style="width:auto">
+    <div class="step"><span>1.</span><span class="pill">Recoger</span></div>
+    <h2>Graba a quien lo hace.</h2>
+    <p>Trabaja en voz alta. Cuenta qué haces y por qué. Y cuándo te saltas la norma. Ahí está el oro.</p>
+   </div>
+   <div>
+    <ul class="src">
+     <li><i data-a="pantalla"></i><b>La pantalla</b><span>Lo que haces</span></li>
+     <li><i data-a="papeles"></i><b>Los papeles</b><span>Lo que está escrito</span></li>
+     <li><i data-a="preguntas"></i><b>Las preguntas</b><span>Lo que nadie escribió</span></li>
+    </ul>
+    <div class="sink"><i data-a="todo"></i><b>Todo entra junto. Sale un mapa.</b></div>
+   </div>
+  </div>
+ </div>
+ <div class="beat vh low" id="b-ojo" style="--h:120">
+  <div class="half">
+   <h2>Un auditor que mira, escucha y pregunta.</h2>
+   <p>Una IA con voz ve tu ordenador por la cámara del móvil. Tú sigues trabajando y contestas en voz alta.</p>
+   <ul class="chat" aria-label="Ejemplo de conversación entre la IA y una persona">
+    <li class="ia">No has pedido precio a esa compañía. ¿Por qué?</li>
+    <li class="tu">El coche tiene más de diez años. Siempre dice que no.</li>
+    <li class="ia">¿Está escrito en algún sitio?</li>
+    <li class="tu">No. Lo sé yo.</li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<section id="disenar" class="paper" data-n="2. Diseñar">
+ <div class="beat" id="b-mapa" style="--h:210">
+  <div class="pin" id="p-mapa">
+   <div style="display:grid;gap:16px">
+    <div class="step"><span>2.</span><span class="pill">Diseñar</span></div>
+    <h2>La máquina dibuja. Tú corriges.</h2>
+   </div>
+   <ol class="nodes">
+    <li><i data-a="n0"></i><b>Llega la petición</b><span>Queda registrada</span></li>
+    <li><i data-a="n1"></i><b>Revisar datos</b><span>Todo completo</span></li>
+    <li><i data-a="n2"></i><b>Pedir precios</b><span>Responden todas</span></li>
+    <li><i data-a="n3"></i><b>Comparar</b><span>Mismas coberturas</span></li>
+    <li><i data-a="n4"></i><b>Aconsejar</b><span>Criterio profesional</span></li>
+    <li><i data-a="n5"></i><b>Enviar</b><span>Alguien da el OK</span></li>
+   </ol>
+   <div class="foot"><p class="big">Lo oscuro lo hace la máquina. Lo naranja, una persona.</p><p class="small">Ejemplo: cotizar un seguro de coche.</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="piezas" class="ink" data-n="Las seis piezas">
+ <div class="beat vh low" id="b-pz0"><div class="half">
+  <h2>Seis piezas para que funcione.</h2>
+  <p>Sin una de ellas, la máquina se queda a medias. Lo vemos con un paso del mapa: pedir precios.</p>
+ </div></div>
+ <div class="beat pz low" id="b-pz1"><div class="half"><h3>Skills</h3><p class="big">Lo que la máquina sabe hacer.</p><p>Una por tarea. Pequeña, probada y lista para usar en otro proceso.</p></div></div>
+ <div class="beat pz low" id="b-pz2"><div class="half"><h3>Conectores</h3><p class="big">Las herramientas a las que llega.</p><p>Sin ellas sabe mucho, pero no puede hacer nada.</p></div></div>
+ <div class="beat pz low" id="b-pz3"><div class="half"><h3>Definición de acabado</h3><p class="big">Cómo sabe la máquina que ha terminado.</p><p>Hay cuatro precios. Las coberturas son las mismas. No queda ningún campo vacío.</p></div></div>
+ <div class="beat pz low" id="b-pz4"><div class="half"><h3>Prompts</h3><p class="big">Las instrucciones de cada paso.</p><p>Qué quieres, con qué datos y cómo te lo tiene que entregar. Y qué hacer si falta algo.</p></div></div>
+ <div class="beat pz low" id="b-pz5"><div class="half"><h3>Memoria</h3><p class="big">Se cuenta una vez y no se repite.</p><p>El contexto es este caso: sus datos y sus papeles. La memoria persistente es lo de siempre: normas, clientes y excepciones.</p></div></div>
+ <div class="beat pz low" id="b-pz6"><div class="half"><h3>Permisos</h3><p class="big">Qué puede tocar, qué no y cuándo tiene que parar.</p><p>Si duda, pregunta a una persona.</p></div></div>
+</section>
+
+<section id="pilotar" class="mauve" data-n="3. Pilotar">
+ <div class="beat" id="b-ola" style="--h:230">
+  <div class="pin" style="justify-content:flex-start"><div class="half" style="width:min(100%,1100px)">
+   <div class="step"><span>3.</span><span class="pill">Pilotar</span></div>
+   <h2>La máquina hace. Tú miras lo naranja.</h2>
+   <p class="big">Al principio lo miras todo. Vas soltando a medida que acierta.</p>
+  </div></div>
+ </div>
+</section>
+
+<section id="comprobar" class="paper" data-n="La prueba">
+ <div class="beat" id="b-check" style="--h:150">
+  <div class="pin low"><div class="half">
+   <h2>¿Y cómo sé que está bien?</h2>
+   <p class="big">Si un paso no se puede comprobar, lo decide una persona.</p>
+   <p>Si lo puedes comprobar, lo puedes comprar: con una prueba clara, cada intento de la máquina acierta más. Sin ella, solo son más intentos.</p>
+  </div></div>
+ </div>
+</section>
+
+<section id="taller" class="blue" data-n="El taller">
+ <div class="beat" id="b-min" style="--h:300">
+  <div class="pin" id="p-min">
+   <div style="display:grid;gap:16px">
+    <h2>Cuatro horas. Un proceso, una skill y una prueba.</h2>
+    <p class="big">Por parejas. Cada esfera es un minuto.</p>
+   </div>
+   <ol class="mins" id="mins"></ol>
+  </div>
+ </div>
+</section>
+
+<section id="ambicion" class="orange" data-n="La ambición">
+ <div class="beat" id="b-cur" style="--h:130">
+  <div class="pin low"><div class="half">
+   <h2>¿Por qué usamos siempre un único cursor cuando tenemos un agente?</h2>
+   <p class="big">Porque siempre hemos usado un único cursor.</p>
+  </div></div>
+ </div>
+ <div class="beat" id="b-curs" style="--h:140">
+  <div class="pin low"><div class="half">
+   <h2>Decenas de cursores.<br>Un solo ordenador.</h2>
+   <p class="big">El factor limitante somos nosotros mismos.</p>
+  </div></div>
+ </div>
+ <div class="beat vh low" id="b-cero"><div class="half">
+  <h2>¿Y si montaras el negocio de cero?</h2>
+  <ul class="qs"><li>¿Qué viviría el cliente?</li><li>¿Cómo atenderías a diez veces más?</li><li>¿Dónde estaría el margen?</li></ul>
+ </div></div>
+</section>
+
+<section id="prompt" class="ink" data-n="El prompt">
+ <div class="beat vh" id="b-prompt">
+  <div class="half">
+   <h2>Este prompt es tuyo.</h2>
+   <p>Pégalo en tu IA con las grabaciones y los documentos de un proceso. Para al final de cada fase y espera tu OK.</p>
+   <div class="acts"><button class="btn full" id="copiar" type="button">Copiar el prompt</button></div>
+  </div>
+<pre id="txt" tabindex="0">Eres analista de procesos. Te doy grabaciones y documentos del proceso [NOMBRE]. Para al final de cada fase y espera mi OK.
+
+1. MAPA. Pasos, responsable, herramienta, entrada, salida y tiempo. Marca cada paso como VISTO, DOCUMENTADO o SUPUESTO.
+
+2. PREGUNTAS. De una en una: casos raros, atajos, excepciones y errores que salen caros.
+
+3. VALIDACIÓN. Di cómo se comprueba que cada paso salió bien. Si no se puede comprobar, lo decide una persona.
+
+4. DISEÑO. Skills, conectores, definición de acabado, prompts, memoria y permisos de cada paso. Empieza por lo que ahorre más tiempo con menos riesgo.
+
+5. PRUEBA. Te daré casos cerrados sin el resultado. Resuélvelos. Después compararemos aciertos, fallos y causas.
+
+No inventes datos, precios ni accesos. No envíes nada a nadie.</pre>
+ </div>
+</section>
+
+<section id="contacto" class="ink" data-n="¿Hablamos?">
+ <div class="beat" id="b-zoom" style="--h:290;padding:0">
+  <div class="pin" id="p-zoom">
+   <svg id="win" aria-hidden="true"><path fill="#eaeae3" fill-rule="evenodd"/></svg>
+   <h2 id="hoy">Hoy, un proceso.</h2>
+   <h2 id="man">Mañana, el siguiente.</h2>
+  </div>
+ </div>
+ <div class="beat vh" id="b-fin">
+  <div class="half" style="margin-block:auto">
+   <h2>¿Con qué proceso empezamos?</h2>
+   <p class="big">Cuéntanos uno que hoy solo sepa hacer una persona de tu equipo.</p>
+   <div class="acts"><a class="btn full" href="mailto:hello@ncompany.es?subject=Distillation%20Sprint">Escríbenos</a></div>
+   <p class="mail">hello@ncompany.es</p>
+  </div>
+  <footer>
+   <svg viewBox="0 0 1452 142" role="img" aria-label="NCompany"><path d="M200 101.70C200 101.70 187.62 110.24 172.49 101.25L31.32 5.63C28.79 3.91 25.81 3.00 22.76 3.00H4.00C2.94 3.00 1.92 3.42 1.17 4.17C0.42 4.92 0 5.94 0 7.00V39.36C16 32.44 25.09 40.03 35.64 46.85L169.39 137.12C171.90 138.82 174.87 139.72 177.91 139.72H195.99C197.05 139.72 198.07 139.30 198.82 138.55C199.57 137.80 200 136.78 200 135.72V101.70Z" fill="currentColor"/><path d="M0 108.79L35.22 132.39C35.93 132.87 36.48 133.57 36.76 134.38C37.05 135.19 37.07 136.07 36.82 136.89C36.57 137.71 36.05 138.43 35.36 138.94C34.66 139.45 33.82 139.72 32.96 139.72H4.03C2.96 139.72 1.93 139.30 1.18 138.55C0.42 137.80 0 136.78 0 135.72V108.79Z" fill="currentColor"/><path d="M200 34.93L162.77 10.23C162.05 9.75 161.51 9.07 161.23 8.27C160.94 7.47 160.92 6.60 161.17 5.79C161.43 4.98 161.94 4.27 162.63 3.77C163.32 3.27 164.16 3.00 165.03 3.00H195.96C197.03 3.00 198.06 3.41 198.81 4.15C199.57 4.90 200 5.90 200 6.95V34.93Z" fill="currentColor"/><path d="M292.74 29.64C301.48 26.06 311.63 24.26 323.18 24.26C332.48 24.26 340.52 25.39 347.28 27.64C353.51 29.57 359.19 32.93 363.88 37.45C368.16 41.71 371.32 46.97 373.07 52.75H400.98C399.85 41.64 396.04 32.18 389.56 24.37C383.08 16.56 374.23 10.55 363.03 6.33C351.83 2.11 338.54 0.00 323.18 0.00C311.30 -0.11 299.45 1.41 287.99 4.54C278.04 7.22 268.70 11.81 260.50 18.04C252.88 23.95 246.76 31.58 242.64 40.30C238.41 49.16 236.30 59.50 236.30 71.31C236.30 83.13 238.41 93.43 242.64 102.22C246.76 110.88 252.88 118.44 260.50 124.27C268.71 130.43 278.05 134.95 287.99 137.56C299.46 140.62 311.30 142.11 323.18 141.99C338.54 141.99 351.79 139.95 362.93 135.87C374.06 131.79 382.86 125.89 389.35 118.15C395.83 110.41 399.71 101.06 400.98 90.09H373.07C371.12 95.67 367.90 100.73 363.67 104.86C358.98 109.31 353.34 112.62 347.18 114.56C340.48 116.81 332.48 117.94 323.18 117.94C311.63 117.94 301.48 116.14 292.74 112.56C284.00 108.97 277.24 103.73 272.45 96.84C267.66 89.95 265.26 81.44 265.26 71.31C265.26 61.05 267.66 52.43 272.45 45.47C277.24 38.50 284.00 33.23 292.74 29.64Z" fill="currentColor"/><path d="M546.46 8.55C533.63 2.85 518.06 0.00 499.74 0.00C481.56 0.00 466.02 2.85 453.13 8.55C440.23 14.24 430.37 22.37 423.53 32.91C416.69 43.46 413.28 56.19 413.28 71.10C413.28 85.87 416.70 98.53 423.53 109.08C430.36 119.62 440.23 127.75 453.13 133.44C466.02 139.14 481.56 141.99 499.74 141.99C518.06 141.99 533.63 139.14 546.46 133.44C559.28 127.75 569.11 119.62 575.95 109.08C582.78 98.53 586.20 85.87 586.20 71.10C586.20 56.19 582.78 43.46 575.95 32.91C569.11 22.37 559.28 14.24 546.46 8.55ZM549.52 97.26C544.51 104.27 537.52 109.63 529.44 112.66C520.91 116.04 511.01 117.73 499.74 117.73C488.60 117.73 478.67 116.04 469.93 112.66C461.71 109.68 454.57 104.32 449.43 97.26C444.49 90.37 442.03 81.65 442.03 71.10C442.03 60.55 444.49 51.83 449.43 44.94C454.59 37.87 461.72 32.48 469.93 29.43C478.67 25.99 488.60 24.27 499.74 24.26C511.01 24.26 520.91 25.99 529.44 29.43C537.51 32.53 544.49 37.92 549.52 44.94C554.38 51.83 556.82 60.55 556.82 71.10C556.82 81.65 554.38 90.37 549.52 97.26Z" fill="currentColor"/><path d="M705.44 114.91L633.87 2.74H605.75V139.25H633.87V52.84L689.89 139.25H721.38L777.40 52.47V139.25H805.52V2.74H777.40L705.44 114.91Z" fill="currentColor"/><path d="M971.11 49.79C971.11 41.49 969.70 34.39 966.88 28.48C964.20 22.76 960.18 17.76 955.15 13.93C949.90 10.01 943.94 7.15 937.60 5.49C930.60 3.62 923.39 2.70 916.14 2.74H831.37V139.25H859.49V94.94H916.14C923.37 94.99 930.57 94.17 937.60 92.51C943.90 91.07 949.86 88.42 955.15 84.71C960.18 81.09 964.21 76.26 966.88 70.68C969.7 64.91 971.10 57.95 971.11 49.79ZM936.44 66.56C932.07 70.57 926.15 72.58 918.68 72.58H859.49V26.80H918.68C926.15 26.80 932.07 28.76 936.44 32.70C940.80 36.64 942.99 42.34 942.99 49.79C942.99 56.97 940.81 62.56 936.44 66.56Z" fill="currentColor"/><path d="M1026.14 2.74L961.87 139.25H992.31L1005.81 109.50H1077.22L1090.82 139.25H1121.48L1056.58 2.74H1026.14ZM1016.44 86.08L1041.38 31.10L1066.52 86.08L1016.44 86.08Z" fill="currentColor"/><path d="M1263 102.67L1161.32 2.74H1133.2V139.25H1161.32V40.09L1263 139.25H1291.12V2.74H1263V102.67Z" fill="currentColor"/><path d="M1419.01 2.74L1377.71 70.61L1335.72 2.74H1303.16L1363.2 96.21V139.25H1391.53V96.21L1451.56 2.74H1419.01Z" fill="currentColor"/></svg>
+   <nav aria-label="Enlaces"><a href="https://www.ncompany.es/">ncompany.es</a><a href="https://nestorguerra.github.io/distillation-sprint-2026/">Ver la presentación</a><a href="#inicio">Volver al inicio</a></nav>
+  </footer>
+ </div>
+</section>
+</main>
+
+<script>
+{
+'use strict';
+const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)],TAU=Math.PI*2,GA=2.399963; // GA: ángulo áureo
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),lerp=(a,b,t)=>a+(b-a)*t,ss=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)};
+const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* ───── Contenido repetido ───── */
+const TRAMOS=[['Elegir',30,'Un proceso y cinco casos ya cerrados'],['Grabar',60,'En tramos de 10 minutos, y después preguntas'],['Mapa',45,'La máquina dibuja y tú corriges'],['Skill',45,'La más fácil de comprobar'],['Probar',30,'Sin mirar el resultado'],['Ambición',30,'El negocio, de cero']];
+$('#mins').innerHTML=TRAMOS.map((t,i)=>`<li><i data-a="m${i}" style="--c:${t[1]/5};--r:${Math.ceil(t[1]/30)}"></i><b>${t[0]}</b><em>${t[1]} min</em><span>${t[2]}</span></li>`).join('');
+$('#rail').innerHTML=$$('section').map(s=>`<a href="#${s.id}"><span>${s.dataset.n}</span><i></i></a>`).join('');
+$('#copiar').onclick=async e=>{const b=e.currentTarget,t=$('#txt');try{await navigator.clipboard.writeText(t.textContent);b.textContent='Copiado'}catch{const r=document.createRange();r.selectNodeContents(t);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Seleccionado: pulsa copiar'}setTimeout(()=>b.textContent='Copiar el prompt',2500)};
+
+/* ───── Colores ───── */
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255);
+const INK=hex('#110c24'),PAP=hex('#eaeae3'),ORA=hex('#ff9f1c'),BLU=hex('#7494ea'),MAU=hex('#a27e8e');
+const FONDO={ink:INK,paper:PAP,blue:BLU,mauve:MAU,orange:ORA};
+let sem=7;const rnd=()=>{sem=(sem*16807)%2147483647;return sem/2147483647};
+
+/* ───── Medidas ───── */
+const cv=$('#gl');let W=1,H=1,asp=1,mob=false,N=0;
+const secs=$$('section').map(el=>({el,id:el.id,c:FONDO[el.className]||INK,claro:el.className==='ink'}));
+const topDe=e=>e.getBoundingClientRect().top+scrollY;
+const ancla=n=>{const e=$(`[data-a="${n}"]`),p=e.closest('.pin').getBoundingClientRect(),r=e.getBoundingClientRect();
+ return{x:((r.left+r.width/2)/W*2-1)*asp,y:1-2*(r.top+r.height/2-p.top)/H,w:r.width*2/H,h:r.height*2/H}};
+
+/* ───── Formas: cada una coloca las mismas N esferas ───── */
+let P,C,E,np;
+const pon=(x,y,z,s,c,g=0,e)=>{if(np>=N)return;const i=np++*4;P[i]=x;P[i+1]=y;P[i+2]=z;P[i+3]=s;C[i]=c[0];C[i+1]=c[1];C[i+2]=c[2];C[i+3]=g;if(e){E[i]=e[0];E[i+1]=e[1];E[i+2]=e[2];E[i+3]=e[3]}};
+const bola=(n,R,f)=>{const s=R*Math.sqrt(4*Math.PI/n)*.47;for(let i=0;i<n;i++){const z=1-2*(i+.5)/n,r=Math.sqrt(1-z*z),a=i*GA;f(Math.cos(a)*r*R,Math.sin(a)*r*R,z*R,s,z)}};
+const disco=(n,R,f)=>{const s=R*Math.sqrt(Math.PI/n)*.47;for(let i=0;i<n;i++){const a=i*GA,q=Math.sqrt((i+.5)/n)*R;f(Math.cos(a)*q,Math.sin(a)*q,s,q/R)}};
+/* Dibujo → trama hexagonal con relieve (distancia al borde) */
+const infla=(w,h,n,dib)=>{const k=document.createElement('canvas');k.width=w;k.height=h;const x=k.getContext('2d',{willReadFrequently:true});dib(x);const d=x.getImageData(0,0,w,h).data,D=new Float32Array(w*h);let ar=0;
+ for(let i=0;i<w*h;i++)if(d[i*4+3]>128){D[i]=1e4;ar++}
+ for(let y=1;y<h;y++)for(let q=1;q<w-1;q++){const i=y*w+q;if(D[i])D[i]=Math.min(D[i],D[i-1]+1,D[i-w]+1,D[i-w-1]+1.41,D[i-w+1]+1.41)}
+ for(let y=h-2;y>=0;y--)for(let q=w-2;q>0;q--){const i=y*w+q;if(D[i])D[i]=Math.min(D[i],D[i+1]+1,D[i+w]+1,D[i+w+1]+1.41,D[i+w-1]+1.41)}
+ const s=Math.sqrt(ar/(.866*n)),o=[];let f=0;for(let y=s/2;y<h;y+=s*.866,f^=1)for(let q=s/2+(f?s/2:0);q<w;q+=s){const i=(y|0)*w+(q|0);if(D[i])o.push({x:(q-w/2)/h,y:(h/2-y)/h,z:Math.sqrt(Math.min(D[i],h)/h),r:d[i*4]>120})}
+ o.s=s/h*.5;return o};
+const flecha=(x,k)=>{x.beginPath();[[0,0],[0,17],[3.9,13.4],[6.5,19.3],[9,18.2],[6.4,12.5],[11.8,12.5]].forEach((q,i)=>x[i?'lineTo':'moveTo'](q[0]*k,q[1]*k));x.closePath();x.fill()};
+const perfil=x=>{x.scale(.6,.6);x.fillStyle='#111';x.beginPath();x.moveTo(215,720);x.bezierCurveTo(228,650,218,600,185,560);x.bezierCurveTo(110,500,66,420,66,315);x.bezierCurveTo(66,150,190,44,345,44);x.bezierCurveTo(480,44,560,130,563,238);x.bezierCurveTo(564,272,551,288,557,312);x.bezierCurveTo(565,345,598,386,613,420);x.bezierCurveTo(620,436,606,444,580,448);x.bezierCurveTo(571,454,577,464,584,477);x.bezierCurveTo(590,489,578,494,566,498);x.bezierCurveTo(582,503,587,514,579,527);x.bezierCurveTo(570,540,566,546,572,562);x.bezierCurveTo(580,594,558,622,512,624);x.bezierCurveTo(476,625,452,620,432,614);x.bezierCurveTo(412,645,414,685,430,720);x.fill();x.fillStyle='#f00';x.beginPath();x.ellipse(312,245,178,138,-.12,0,TAU);x.fill()};
+const tinta=x=>{x.fillStyle='#111';return x};
+const flujo=(n,a,b,ra,rb,s,c,v=.16)=>{for(let j=0;j<n;j++){const t=rnd()*TAU,q=Math.sqrt(rnd());pon(a[0]+Math.cos(t)*q*ra,a[1]+Math.sin(t)*q*ra*.4,0,s*(.7+rnd()*.7),c,0,[b[0]+Math.cos(t)*q*rb,b[1]+Math.sin(t)*q*rb*.4,0,v*(.7+rnd()*.6)])}};
+const cabeza=vuela=>{const o=infla(400,440,N*.46|0,perfil),k=1.86;o.forEach((p,i)=>{const z=p.z*.52,s=o.s*k*1.02*ss(-.5,-.4,p.y);
+  if(p.r&&vuela&&i%10<6){const a=rnd()*2.1+1.9;pon(p.x*k,p.y*k,z*k,s*1.7,ORA,0,[p.x*k+Math.cos(a)*(1.2+rnd()*2.2),p.y*k+Math.abs(Math.sin(a))*(.5+rnd()*1.1)-.1,z*k+rnd()*1.1,.05+rnd()*.07])}
+  else pon(p.x*k,p.y*k,z*k,s,p.r?ORA:INK)});
+ o.forEach((p,i)=>{if(i%2)pon(p.x*k,p.y*k,-p.z*.52*k,o.s*k*ss(-.5,-.4,p.y),p.r?ORA:INK)})};
+const plano=f=>{const w=mob?3.4:Math.max(6.4,asp*4),z0=-7,z1=2.1,p=Math.sqrt((w*2)*(z1-z0)/N);let j=0;for(let z=z0;z<z1;z+=p*.866,j++)for(let x=-w+(j%2?p/2:0);x<w;x+=p)pon(x,0,z,p*.3,f())};
+const mapa=per=>{const a=[0,1,2,3,4,5].map(i=>ancla('n'+i));a.forEach((q,i)=>{const c=per&&i>3?ORA:INK,R=q.w*.45;disco(N/16|0,R,(x,y,s,r)=>pon(q.x+x,q.y+y,Math.sqrt(1-r*r*.96)*R*.5,s,c))});
+ a.slice(1).forEach((b,i)=>{if(mob&&i===2)return;const q=a[i],dx=b.x-q.x,dy=b.y-q.y,l=Math.hypot(dx,dy),u=[dx/l,dy/l],R=q.w*.49;flujo(26,[q.x+u[0]*R,q.y+u[1]*R],[b.x-u[0]*R,b.y-u[1]*R],.03,.03,.0085,per&&i>2?ORA:INK,.3)})};
+const FORMAS={
+ girasol(){const n=mob?900:1500,R=1.3,p=.62;for(let i=0;i<n;i++){const t=(i+.5)/n,r=R*t**p,a=i*GA,e=Math.sqrt(TAU*R*R*p*t**(2*p-1)/n),k=r/R+(rnd()-.5)*.16;pon(Math.cos(a)*r,Math.sin(a)*r,(r/R)**2*.62-.25,e*.46,k<.27?ORA:k<.53?BLU:k<.8?MAU:PAP)}},
+ cabeza(){cabeza(0)},
+ fuga(){cabeza(1)},
+ gota(){const n=N*.6|0,R=.46,s=Math.sqrt(4*Math.PI*.17/n)*.5;for(let i=0;i<n;i++){const u=(i+.5)/n,f=Math.acos(1-2*u),r=Math.sin(f)*Math.sin(f/2)**1.5*1.28*R,a=i*GA;pon(Math.cos(a)*r,Math.cos(f)*.62-.22,Math.sin(a)*r,s*(.75+.5*Math.sin(f/2)),ORA)}
+  const c=[BLU,MAU,PAP,BLU];while(np<N*.94){const a=rnd()*TAU,q=Math.sqrt(rnd())*(mob?.7:1.05);pon(Math.cos(a)*q,.98+rnd()*.5,Math.sin(a)*q,.007+rnd()**3*.03,c[np%4],0,[0,.4,0,.07+rnd()*.12])}},
+ fuentes(){const a=ancla('pantalla'),b=ancla('papeles'),c=ancla('preguntas'),d=ancla('todo'),n=N/11|0;
+  const pone=(q,o,col)=>o.forEach(p=>pon(q.x+p.x*q.h,q.y+p.y*q.h,p.z*.2*q.h,o.s*q.h,typeof col==='function'?col(p):col));
+  pone(a,infla(300,300,n,x=>{tinta(x).fillRect(14,40,272,180);x.fillRect(120,220,60,34);x.fillRect(80,250,140,20);x.fillStyle='#f00';x.fillRect(38,64,224,132)}),p=>p.r?PAP:INK);
+  pone(b,infla(300,300,n,x=>{tinta(x);x.beginPath();x.moveTo(48,18);x.lineTo(190,18);x.lineTo(252,80);x.lineTo(252,282);x.lineTo(48,282);x.fill();x.fillStyle='#f00';for(let i=0;i<4;i++)x.fillRect(82,112+i*40,i===3?84:136,17)}),p=>p.r?INK:PAP);
+  pone(c,infla(300,300,n,x=>{tinta(x).font='800 330px Syne,sans-serif';x.textAlign='center';x.textBaseline='alphabetic';x.fillText('?',150,268)}),ORA);
+  bola(N/3.6|0,d.w*.45,(x,y,z,s)=>{const r=rnd();pon(d.x+x,d.y+y,z,s,r<.4?INK:r<.7?PAP:ORA)});
+  [[a,INK],[b,PAP],[c,ORA]].forEach(([q,k])=>flujo(mob?50:90,[q.x,q.y-q.h*(mob?.95:.92)],[d.x,d.y+d.h*.4],q.w*.3,.03,.0095,k,.2))},
+ ojo(){bola(N*.62|0,.74,(x,y,z,s,k)=>{const a=Math.acos(k);pon(x,y,z,a<.27?s*1.02:s,a<.27?INK:a<.62?ORA:a<.67?INK:PAP)})},
+ mapa(){mapa(0)},
+ mapa2(){mapa(1)},
+ piezas(){bola(N/4|0,.4,(x,y,z,s)=>pon(x,y,z,s,rnd()<.5?BLU:PAP));for(let k=0;k<6;k++){const a=k*TAU/6,c=[Math.sin(a)*.98,0,Math.cos(a)*.98];bola(N/26|0,.18,(x,y,z,s)=>pon(c[0]+x,y,c[2]+z,s,MAU,k+1,[...c,-1]));
+   for(let j=0;j<30;j++)pon(c[0]*.78+(rnd()-.5)*.05,(rnd()-.5)*.05,c[2]*.78,.007+rnd()*.005,BLU,0,[c[0]*.42,0,c[2]*.42,.25+rnd()*.15])}},
+ ola(){plano(()=>ORA)},
+ ola2(){plano(()=>rnd()<.06?ORA:INK)},
+ check(){const o=infla(440,360,N*.2|0,x=>{x.strokeStyle='#111';x.lineWidth=84;x.lineCap='round';x.lineJoin='round';x.beginPath();x.moveTo(62,196);x.lineTo(164,292);x.lineTo(376,66);x.stroke()}),k=1.2;[1,-1].forEach(m=>o.forEach(p=>pon(p.x*k,p.y*k,p.z*.36*k*m,o.s*k*1.02,ORA)))},
+ minutos(){TRAMOS.forEach((t,i)=>{const q=ancla('m'+i),c=mob?30:t[1]/5,p=q.w/c;for(let j=0;j<t[1];j++){const u=mob?j%c:j/5|0,v=mob?j/c|0:j%5;pon(q.x-q.w/2+(u+.5)*p,q.y+q.h/2-(v+.5)*p,0,p*.4,INK,i+1,[0,0,0,-1.2])}})},
+ cursor(){const o=infla(300,460,N*.24|0,x=>{tinta(x).translate(14,14);flecha(x,22)}),k=1.72;[1,-1].forEach(m=>o.forEach(p=>pon(p.x*k,p.y*k,p.z*.32*k*m,o.s*k*1.02,INK)))},
+ cursores(){const M=mob?20:38,o=infla(150,230,N*.94/M|0,x=>{tinta(x).translate(7,7);flecha(x,11)}),k=mob?.2:.25;for(let j=0;j<M;j++){const a=j*GA,q=Math.sqrt((j+.6)/M),x=Math.cos(a)*q*(mob?asp*.86:asp*.5),y=Math.sin(a)*q*(mob?.46:.9),z=(rnd()-.4)*.5,c=j%5===2?PAP:INK;o.forEach(p=>pon(x+p.x*k,y+p.y*k,z+p.z*.1*k,o.s*k,c,0,[x,y,z,-2]))}},
+ mar(){const c=[BLU,BLU,MAU,MAU,PAP,PAP,ORA];plano(()=>c[rnd()*7|0])}
+};
+const FAM={fuga:'cabeza',ola2:'ola',mapa2:'mapa'};
+
+/* ───── Guion: en qué punto del scroll está cada forma ───── */
+const guion=()=>{const R=mob?0:.47,U=mob?.42:0,S=mob?.62:1,L=[];const k=(b,p,f,o={})=>L.push({b,p,f,x:0,y:0,z:0,s:1,rx:0,ry:0,rz:0,w:0,a:0,l:0,...o});
+ k('hero',0,'girasol',mob?{x:.15,y:.36,s:.74,rx:-.5,ry:-.3,w:-.02}:{x:.5,y:.24,s:.95,rx:-.55,ry:-.42,w:-.02});
+ k('hero',1,'girasol',{x:mob?0:.2,y:0,s:1.7,rx:-1.05,ry:.35,rz:1.5,z:.5,w:-.05});
+ k('head',0,'cabeza',{x:R,y:U,s:S,ry:-.55});k('head',1,'cabeza',{x:R,y:U,s:S,ry:.3});
+ k('notas',0,'fuga',{x:mob?0:.5,y:mob?.1:0,s:mob?.7:1.05,ry:.25});k('notas',1,'fuga',{x:mob?0:.56,y:.1,s:mob?.7:1.15,ry:-.1});
+ k('gota',0,'gota',{x:R,y:mob?.38:-.06,s:S});k('gota',1,'gota',{x:R,y:mob?.38:-.06,s:S,ry:2.2});
+ k('split',0,'gota',{x:mob?0:-.03,y:mob?.02:0,s:mob?.62:.66,ry:4});k('split',1,'gota',{x:mob?0:-.03,y:mob?.02:0,s:mob?.66:.8,ry:6.4});
+ k('fuentes',0,'fuentes');k('fuentes',1,'fuentes');
+ k('ojo',0,'ojo',{x:R,y:mob?.54:0,s:mob?.5:1,l:1});k('ojo',1,'ojo',{x:R,y:mob?.75:0,s:mob?.34:1.05,l:1});
+ k('mapa',0,'mapa');k('mapa',.4,'mapa');k('mapa',.75,'mapa2');k('mapa',1,'mapa2');
+ const z={x:mob?0:.44,y:mob?.42:0,s:mob?.5:.8,rx:.36};
+ k('pz0',0,'piezas',{...z,ry:1.4});for(let i=1;i<7;i++)k('pz'+i,.5,'piezas',{...z,ry:-(i-1)*TAU/6+(mob?0:.12),a:i});
+ k('ola',0,'ola',{y:-.62,w:.1});k('ola',.3,'ola',{y:-.62,w:.1});k('ola',.85,'ola2',{y:-.62,w:.13});k('ola',1,'ola2',{y:-.62,w:.13});
+ k('check',0,'check',{x:R,y:U,s:mob?.75:1.15,ry:-.6});k('check',1,'check',{x:R,y:U,s:mob?.75:1.15,ry:.45});
+ k('min',0,'minutos',{a:.6});k('min',1,'minutos',{a:6.1});
+ k('cur',0,'cursor',{x:R,y:U,s:mob?.55:.92,ry:-.5});k('cur',1,'cursor',{x:R,y:U,s:mob?.55:.92,ry:.4});
+ k('curs',0,'cursores',{x:R,y:U});k('curs',1,'cursores',{x:R,y:U,s:1.04});k('cero',0,'cursores',{x:R,y:mob?.6:.02,s:1.1});
+ k('prompt',0,'mar',{y:-.75,w:.13});k('prompt',1,'mar',{y:-.75,w:.13});
+ k('zoom',0,'mar',{y:-.4,w:.13});k('zoom',1,'mar',{y:-.5,w:.17});
+ k('fin',0,'girasol',{x:mob?.1:.5,y:mob?.5:0,s:mob?.7:.98,rx:-.35,ry:-.35,w:-.02});
+ return L};
+let KS=[];
+const situa=()=>{secs.forEach(s=>{s.y=topDe(s.el);s.h=s.el.offsetHeight});KS=guion();let u=-1;KS.forEach(k=>{const e=$('#b-'+k.b),t=topDe(e);k.Y=Math.max(k.p===.5?t+(e.offsetHeight-H)/2:t+k.p*Math.max(0,e.offsetHeight-H),u+1);u=k.Y;k.x*=asp})};
+
+/* ───── WebGL2 ───── */
+const gl=cv.getContext('webgl2',{antialias:true,alpha:false,powerPreference:'high-performance'});
+if(!gl)document.documentElement.classList.add('nogl');
+const DIST=3.078;let buf={},rn,M=16,poc,U={},UB={},prog,progB,dpr=1;
+const comp=(v,f)=>{const p=gl.createProgram();[[gl.VERTEX_SHADER,v],[gl.FRAGMENT_SHADER,f]].forEach(([t,s])=>{const h=gl.createShader(t);gl.shaderSource(h,'#version 300 es\nprecision highp float;\n'+s);gl.compileShader(h);if(!gl.getShaderParameter(h,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(h));gl.attachShader(p,h)});gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));return p};
+const VS=`layout(location=0)in vec4 a;layout(location=1)in vec4 b;layout(location=2)in vec4 ca;layout(location=3)in vec4 cb;layout(location=4)in vec4 ea;layout(location=5)in vec4 eb;layout(location=6)in vec3 rn;
+uniform float mx,time,asp,vel,sh,foco,par,res,quieto;uniform vec4 pa,pb,oa,ob;uniform vec2 rz;uniform vec3 raton,hot;uniform vec4 cj[12];out vec2 q;out vec3 col;out float px;
+vec4 forma(vec4 p,vec4 e,float g,vec4 pl,vec4 o,float gz,inout vec3 c){float s=p.w;
+ if(e.w>0.){float f=fract(rn.y+time*e.w);f=mix(f,f*f,.6);p.xyz=mix(p.xyz,e.xyz,f);s*=smoothstep(0.,.1,f)*smoothstep(1.,.93,f);}
+ else if(e.w<-1.5){float w=e.x*7.+e.y*11.;p.xy+=.045*vec2(sin(time*.9+w),cos(time*.7+w*1.7));}
+ if(g>.5){if(e.w<-1.1)c=mix(c,vec3(.918,.918,.89),smoothstep(.45,.6,o.w-g));float h=e.w<-1.1?1.-smoothstep(.45,.6,abs(g-o.w)):1.-smoothstep(0.,.7,abs(g-o.w));if(e.w>-1.1)p.xyz=mix(e.xyz,p.xyz,1.+.45*h);s*=1.+(e.w>-1.1?.45:.18)*h;c=mix(c,hot,h);}
+ if(o.z>0.)p.y+=o.z*(sin(p.x*1.1+time*.8)*.5+sin(p.z*1.6-time*.9+p.x*.5)*.6+sin((p.x+p.z)*2.3+time*1.2)*.18);
+ else if(o.z<0.)p.z-=o.z*sin(length(p.xy)*6.-time*1.3);
+ float k=cos(gz),n=sin(gz);p.xy=vec2(p.x*k-p.y*n,p.x*n+p.y*k);
+ k=cos(o.y);n=sin(o.y);p.xz=vec2(p.x*k+p.z*n,p.z*k-p.x*n);
+ k=cos(o.x);n=sin(o.x);p.yz=vec2(p.y*k-p.z*n,p.y*n+p.z*k);
+ if(o.z<=0.)c*=mix(.62,1.,smoothstep(-.6,.28,p.z+.25*p.y));
+ return vec4(p.xyz*pl.w+pl.xyz,s*pl.w);}
+void main(){q=vec2(gl_VertexID&1,gl_VertexID>>1)*2.-1.;vec3 c1=ca.rgb,c2=cb.rgb;
+ vec4 A=forma(a,ea,ca.a,pa,oa,rz.x,c1),B=forma(b,eb,cb.a,pb,ob,rz.y,c2);
+ float m=clamp(mx*1.55-rn.x*.55,0.,1.);m=m*m*(3.-2.*m);vec4 p=mix(A,B,m);col=mix(c1,c2,m);
+ float w=4.*m*(1.-m)*(1.-quieto);p.xyz+=w*.2*vec3(sin(rn.x*43.+m*3.),cos(rn.y*51.+m*3.),1.4*sin(rn.z*67.));
+ if(foco>0.)p.y=mod(p.y+par*(.5+rn.z)+2.2,4.4)-2.2+.03*sin(time*.6+rn.x*9.);
+ else{p.xyz+=.0025*(1.-quieto)*vec3(sin(time*.8+rn.x*60.),cos(time*.7+rn.y*60.),0.);p.y+=vel*(rn.z-.35);
+  vec2 d=p.xy*(${DIST}/max(${DIST}-p.z,.3))-raton.xy;float f=raton.z*exp(-dot(d,d)*24.);p.xy+=normalize(d+1e-4)*f*.075;p.z+=f*.14;}
+ float s=p.w;{vec2 h=p.xy*(${DIST}/max(${DIST}-p.z,.3));float d=9.;for(int i=0;i<12;i++)d=min(d,length(max(abs(h-cj[i].xy)-cj[i].zw,0.)));s*=smoothstep(.012,.15,d-(foco>0.?s*.7:0.));}
+ if(sh>0.){p.xyz+=vec3(.007+.75*s,-.012-1.3*s,-.02);s*=1.25;}
+ float z=${DIST}-p.z;if(z<.35)s=0.;p.xy+=q*s;px=s*res*${DIST}/z;
+ gl_Position=vec4(p.x*${DIST}/asp,p.y*${DIST},(z*30.1-6.)/29.9,z);}`;
+const FS=`in vec2 q;in vec3 col;in float px;uniform float sh,foco;uniform vec3 aire;out vec4 o;
+void main(){float r=dot(q,q);if(r>1.)discard;if(sh>0.){o=vec4(.067,.047,.14,sh*smoothstep(1.,.15,r));return;}
+ vec3 n=vec3(q,sqrt(1.-r)),L=normalize(vec3(-.5,.75,.6));float d=dot(n,L),g=smoothstep(1.5,7.,px);
+ vec3 c=col*(.52+.56*smoothstep(-.65,1.,d))+vec3(.105,.095,.17)*smoothstep(.0,1.,d);
+ c=mix(c,aire,.32*pow(1.-n.z,2.2));c+=.42*pow(max(2.*d*n.z-L.z,0.),26.)*(1.-foco);c=mix(col,c,g);
+ float k=sqrt(r);o=vec4(c,smoothstep(1.,1.-max(2.2/px,foco),k));}`;
+const VB=`out vec2 v;void main(){v=vec2(gl_VertexID&1,gl_VertexID>>1)*4.-1.;gl_Position=vec4(v,.9999,1.);}`;
+const FB=`in vec2 v;uniform vec3 c0,c1;uniform float borde,panza,asp;out vec4 o;
+void main(){float y=borde+panza*(1.-v.x*v.x);vec3 c=v.y<y?c1:c0;float l=length((v-vec2(.35,.45))*vec2(asp*.55,.8));c*=1.035-.085*smoothstep(0.,1.6,l);
+ c+=(fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5)-.5)/255.;o=vec4(c,1.);}`;
+const sube=(b,d)=>{gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,d,gl.STATIC_DRAW)};
+const arma=()=>{for(const f in FORMAS){P=new Float32Array(N*4);C=new Float32Array(N*4);E=new Float32Array(N*4);np=0;sem=4321;FORMAS[f]();const u=Math.max(np,1);
+  for(let i=np;i<N;i++){const j=(rnd()*u|0)*4;for(let q=0;q<4;q++){P[i*4+q]=q<3?P[j+q]:0;C[i*4+q]=q<3?C[j+q]:0}}
+  sem=[...(FAM[f]||f)].reduce((s,c)=>s*31+c.charCodeAt(0)|0,7)&0xffffff|1;const o=Uint32Array.from({length:N},(_,i)=>i);for(let i=N-1;i>0;i--){const j=rnd()*(i+1)|0,t=o[i];o[i]=o[j];o[j]=t}
+  const b=buf[f]||(buf[f]=[0,1,2].map(()=>gl.createBuffer()));[P,C,E].forEach((A,k)=>{const D=new Float32Array(N*4);for(let i=0;i<N;i++)D.set(A.subarray(o[i]*4,o[i]*4+4),i*4);sube(b[k],D)})}
+ sem=99;const r=new Float32Array(N*3);for(let i=0;i<r.length;i++)r[i]=rnd();sube(rn,r);
+ /* Esferas de primer plano, desenfocadas */
+ const l=[];for(let i=0;i<M;i++){const z=1+rnd()*.95,v=asp*(DIST-z)/DIST,d=i%4?1:-1;l.push([d*v*(d<0?1.02+rnd()*.12:.8+rnd()*.34),rnd()*4.4-2.2,z,.035+rnd()*.07,[ORA,BLU,MAU,PAP,INK][i%5]])}
+ l.sort((a,b)=>a[2]-b[2]);const p=new Float32Array(M*4),c=new Float32Array(M*4),e=new Float32Array(M*4);l.forEach((q,i)=>{p.set(q.slice(0,4),i*4);c.set(q[4],i*4)});[p,c,e].forEach((d,i)=>sube(poc[i],d))};
+const liga=(l,b,n=4)=>{gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.vertexAttribPointer(l,n,gl.FLOAT,false,0,0)};
+
+const mide=()=>{const w=innerWidth,nm=w<=900;W=document.documentElement.clientWidth;H=cv.clientHeight;asp=W/H;const n=nm?3800:6400;
+ mob=nm;N=n;situa();if(!gl)return;dpr=Math.min(devicePixelRatio||1,2);lienzo();arma()};
+const lienzo=()=>{cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);gl.viewport(0,0,cv.width,cv.height)};
+
+/* ───── Ventana N: el isotipo se abre hasta llenar la pantalla ───── */
+const ISO='M1058 524.943C1058 524.943 992.547 570.091 912.477 522.567L165.687 16.91C152.332 7.846 136.563 3 120.422 3L21.184 3C15.566 3 10.178 5.232 6.205 9.205C2.232 13.177 0 18.565 0 24.184L0 195.301C84.64 158.682 132.748 198.824 188.541 234.87L896.076 712.215C909.393 721.2 925.092 726 941.157 726L1036.82 726C1042.43 726 1047.82 723.768 1051.8 719.796C1055.77 715.823 1058 710.435 1058 704.816ZM0 562.401L186.32 687.225C190.111 689.765 192.98 693.445 194.506 697.725C196.032 702.005 196.134 706.658 194.796 711C193.458 715.341 190.752 719.142 187.076 721.842C183.399 724.543 178.947 726 174.373 726L21.357 726C15.693 726 10.26 723.766 6.255 719.79C2.25 715.814 0 710.422 0 704.799ZM1058 171.876L861.066 41.233C857.285 38.725 854.425 35.093 852.906 30.872C851.387 26.651 851.288 22.064 852.626 17.784C853.964 13.505 856.666 9.759 860.336 7.097C864.007 4.436 868.451 3 873.016 3L1036.67 3C1042.33 3 1047.75 5.203 1051.75 9.125C1055.75 13.047 1058 18.366 1058 23.912Z'.match(/[MLCZ]|-?[\d.]+/g);
+const win=$('#win path'),hoy=$('#hoy'),man=$('#man');let winK=-1;
+const ventana=p=>{const w=W,h=$('#p-zoom').clientHeight,k0=Math.min(w*(mob?.8:.46),h*.78)/1058,k1=Math.hypot(w,h)/2/76,k=k0*(k1/k0)**ss(.12,.8,p);
+ hoy.style.opacity=1-ss(.16,.34,p);man.style.opacity=ss(.62,.8,p);if(Math.abs(k-winK)<1e-5)return;winK=k;
+ if(p>.81){win.setAttribute('d','');return}
+ const cy=h*lerp(mob?.52:.6,.5,ss(.12,.6,p));let x=1;win.setAttribute('d',`M0 0H${w}V${h}H0Z`+ISO.map(t=>/[A-Z]/.test(t)?t:(x^=1)?((+t-364)*k+cy).toFixed(1):((+t-529)*k+w/2).toFixed(1)).join(' '))};
+
+/* ───── Bucle ───── */
+let sc=scrollY,vel=0,ant=0,t0=0,lento=0,mx=0,my=0,mz=0,mzT=0,tx=0,ty=0,sucio=1;
+addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;tx=(e.clientX/W*2-1)*asp;ty=1-2*e.clientY/H;mzT=1},{passive:true});
+document.documentElement.addEventListener('pointerleave',()=>mzT=0);
+/* El texto aparta las esferas: rectángulos visibles en coordenadas de escena */
+const txts=$$('#b-hero h1 span,h2:not(.split):not(#hoy):not(#man),h3,.split span,.beat p:not(.mail),.beat .btn,.mail,.step,.chat,.qs,header a,footer>*'),cj=new Float32Array(48);
+const cajas=()=>{for(let i=0;i<48;i++)cj[i]=i%4<2?99:0;let n=0;for(const e of txts){const r=e.getBoundingClientRect();if(r.bottom<-20||r.top>H+20||!r.width)continue;const i=n++*4;cj[i]=((r.left+r.width/2)/W*2-1)*asp;cj[i+1]=1-(r.top+r.height/2)*2/H;cj[i+2]=r.width/H;cj[i+3]=r.height/H*.86;if(n>11)break}};
+const pars=$$('[data-v]'),rail=$$('#rail a'),mli=$$('#mins li'),cab=$('#cab');
+const seccion=y=>secs.reduce((a,s)=>s.y<=y+.5?s:a,secs[0]);
+let yv=0;const chrome=()=>{const y=scrollY;if(Math.abs(y-yv)>6){cab.classList.toggle('fuera',y>yv&&y>H*.5);yv=y}const zp=cl((y-topDe($('#b-zoom')))/Math.max(1,$('#b-zoom').offsetHeight-H));
+ const claro=q=>{const s=seccion(y+q);return s.id==='contacto'&&zp<.72&&y+q<topDe($('#b-fin'))?false:s.claro};
+ const c=claro(44);cab.style.color=c?'var(--paper)':'var(--ink)';cab.classList.toggle('dark',!c);$('#rail').style.color=claro(H/2)?'var(--paper)':'var(--ink)';
+ const act=seccion(y+H*.5);rail.forEach((a,i)=>{const o=secs[i]===act;a.classList.toggle('on',o);o?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')});
+ if(gl)ventana(quieto?(zp>.4?1:0):zp);
+ if(!quieto)pars.forEach(e=>{const r=e.parentNode.getBoundingClientRect(),d=(r.top+r.height/2-H/2);if(Math.abs(d)<H*1.6)e.style.transform=`translate3d(0,${(d*+e.dataset.v).toFixed(1)}px,0)`})};
+const pinta=ms=>{requestAnimationFrame(pinta);const y=scrollY,dr=Math.min(1,(ms-ant)/1000||.016),dt=Math.min(.05,dr);ant=ms;
+ if(quieto&&!sucio&&y===sc)return;sucio=0;t0+=quieto?0:dt;
+ const s0=sc;sc=quieto||Math.abs(y-sc)>H*6?y:sc+(y-sc)*(1-Math.exp(-dr*9));if(Math.abs(y-sc)<.2)sc=y;
+ vel+=((quieto?0:cl((sc-s0)/H/dr*.07,-.2,.2))-vel)*(1-Math.exp(-dr*8));mx+=(tx-mx)*(1-Math.exp(-dt*9));my+=(ty-my)*(1-Math.exp(-dt*9));mz+=((quieto?0:mzT)-mz)*(1-Math.exp(-dt*4));
+ chrome();if(!gl||!KS.length)return;
+ if(ms>4000&&dt>.026&&dt<.05){if(++lento>50&&dpr>1.1){dpr=Math.max(1,dpr*.75);lento=0;lienzo()}}else if(lento>0)lento-=.5;
+ let i=0;while(i<KS.length-1&&KS[i+1].Y<=sc)i++;let a=KS[i],b=KS[i+1]||a,t=b===a?0:cl((sc-a.Y)/(b.Y-a.Y)),m=0;
+ const mezcla=(u,v,q)=>{const o={f:u.f};for(const n of['x','y','z','s','rx','ry','rz','w','a','l'])o[n]=lerp(u[n],v[n],q);return o};
+ if(a.f===b.f){a=b=mezcla(a,b,lerp(t,ss(0,1,t),.6))}else{m=quieto?(t>.5?1:0):ss(.08,.9,t)}
+ const g=t0*.05,lok=k=>[k.rx-(k.l?my*.32*mz:0),k.ry+(k.l?(mx-k.x)*.3*mz+Math.sin(t0*.5)*.12:k.f==='gota'||k.f==='piezas'?Math.sin(t0*.3)*.08:0),k.w*(quieto?.6:1),k.a],gz=k=>k.f==='girasol'?k.rz+g:k.rz;
+ mli.forEach((e,n)=>{const v=a.f==='minutos'?a.a:0;e.style.opacity=v&&Math.abs(n+1-Math.max(1,v))>.52?.8:1});
+ /* fondo: el límite entre secciones sube como una esfera */
+ const s1=seccion(y),n1=secs[secs.indexOf(s1)+1],e=n1?(n1.y-y)/H:2,on=e<1&&n1;
+ gl.disable(gl.DEPTH_TEST);gl.disable(gl.BLEND);gl.disable(gl.SAMPLE_ALPHA_TO_COVERAGE);gl.useProgram(progB);
+ gl.uniform3fv(UB.c0,s1.c);gl.uniform3fv(UB.c1,on?n1.c:s1.c);gl.uniform1f(UB.borde,on?1-2*e:-9);gl.uniform1f(UB.panza,on?.34*Math.sin(Math.PI*cl(e)):0);gl.uniform1f(UB.asp,asp);
+ for(let l=0;l<7;l++)gl.disableVertexAttribArray(l);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);for(let l=0;l<7;l++)gl.enableVertexAttribArray(l);
+ gl.useProgram(prog);const u1=(n,v)=>gl.uniform1f(U[n],v);
+ u1('mx',m);u1('time',t0+3);u1('asp',asp);u1('vel',vel);u1('foco',0);u1('par',0);u1('res',cv.height/2);u1('quieto',quieto?1:0);gl.uniform2f(U.rz,gz(a),gz(b));
+ gl.uniform4f(U.pa,a.x,a.y,a.z,a.s);gl.uniform4f(U.pb,b.x,b.y,b.z,b.s);gl.uniform4fv(U.oa,lok(a));gl.uniform4fv(U.ob,lok(b));gl.uniform3f(U.raton,mx,my,mz);
+ gl.uniform3fv(U.hot,ORA);
+ const q=on?1-e:0,aire=[0,1,2].map(n=>lerp(s1.c[n],on?n1.c[n]:s1.c[n],q));gl.uniform3fv(U.aire,aire);
+ cajas();gl.uniform4fv(U['cj[0]'],cj);
+ const A=buf[a.f],B=buf[b.f];[A[0],B[0],A[1],B[1],A[2],B[2]].forEach((x,l)=>liga(l,x));liga(6,rn,3);
+ const so=.13*lerp(s1.claro?0:1,on?(n1.claro?0:1):(s1.claro?0:1),q);
+ if(so>.01){gl.enable(gl.BLEND);gl.uniform1f(U.sh,so);gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,N);gl.disable(gl.BLEND)}
+ gl.uniform1f(U.sh,0);gl.enable(gl.DEPTH_TEST);gl.depthMask(true);gl.clear(gl.DEPTH_BUFFER_BIT);gl.enable(gl.SAMPLE_ALPHA_TO_COVERAGE);gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,N);
+ if(!mob){gl.disable(gl.SAMPLE_ALPHA_TO_COVERAGE);gl.disable(gl.DEPTH_TEST);gl.enable(gl.BLEND);u1('mx',0);u1('foco',.42);u1('par',sc/H*.9);gl.uniform4f(U.pa,0,0,0,1);gl.uniform4f(U.oa,0,0,0,0);gl.uniform4f(U.pb,0,0,0,1);gl.uniform4f(U.ob,0,0,0,0);gl.uniform2f(U.rz,0,0);
+  [poc[0],poc[0],poc[1],poc[1],poc[2],poc[2]].forEach((x,l)=>liga(l,x));gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,M);gl.disable(gl.BLEND)}};
+if(gl){prog=comp(VS,FS);progB=comp(VB,FB);const un=(p,o)=>{const n=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);for(let i=0;i<n;i++){const x=gl.getActiveUniform(p,i).name;o[x]=gl.getUniformLocation(p,x)}};un(prog,U);un(progB,UB);
+ for(let l=0;l<7;l++){gl.enableVertexAttribArray(l);gl.vertexAttribDivisor(l,1)}gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);rn=gl.createBuffer();poc=[0,1,2].map(()=>gl.createBuffer());
+ cv.addEventListener('webglcontextlost',e=>{e.preventDefault();document.documentElement.classList.add('nogl')})}
+mide();requestAnimationFrame(pinta);
+let rt,lw=innerWidth,lh=innerHeight;addEventListener('resize',()=>{if(innerWidth===lw&&mob&&Math.abs(innerHeight-lh)<140)return;lw=innerWidth;lh=innerHeight;clearTimeout(rt);rt=setTimeout(()=>{mide();winK=-1;sucio=1},120)});
+document.fonts?.ready.then(()=>{mide();winK=-1;sucio=1});
+}
+</script>
+</body>
+</html>
