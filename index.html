@@ -550,8 +550,9 @@ const arma=()=>{for(const f in FORMAS){P=new Float32Array(N*4);C=new Float32Arra
  l.sort((a,b)=>a[2]-b[2]);const p=new Float32Array(M*4),c=new Float32Array(M*4),e=new Float32Array(M*4);l.forEach((q,i)=>{p.set(q.slice(0,4),i*4);c.set(q[4],i*4)});[p,c,e].forEach((d,i)=>sube(poc[i],d))};
 const liga=(l,b,n=4)=>{gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.vertexAttribPointer(l,n,gl.FLOAT,false,0,0)};
 
-const mide=()=>{const w=innerWidth,nm=w<=900;W=document.documentElement.clientWidth;H=cv.clientHeight;asp=W/H;const n=nm?3800:6400;
- mob=nm;N=n;situa();if(!gl)return;dpr=Math.min(devicePixelRatio||1,2);lienzo();arma()};
+/* talla: lo barato, al instante. mide: además rehace las figuras. */
+const talla=()=>{W=document.documentElement.clientWidth;H=cv.clientHeight;asp=W/H;situa();if(gl){dpr=Math.min(devicePixelRatio||1,2);lienzo()}};
+const mide=()=>{mob=innerWidth<=900;N=mob?3800:6400;talla();if(gl)arma()};
 const lienzo=()=>{cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);gl.viewport(0,0,cv.width,cv.height)};
 
 /* ───── Ventana N: el isotipo se abre hasta llenar la pantalla ───── */
@@ -609,7 +610,7 @@ if(gl){prog=comp(VS,FS);progB=comp(VB,FB);const un=(p,o)=>{const n=gl.getProgram
  for(let l=0;l<7;l++){gl.enableVertexAttribArray(l);gl.vertexAttribDivisor(l,1)}gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);rn=gl.createBuffer();poc=[0,1,2].map(()=>gl.createBuffer());
  cv.addEventListener('webglcontextlost',e=>{e.preventDefault();document.documentElement.classList.add('nogl')})}
 mide();requestAnimationFrame(pinta);
-let rt,lw=innerWidth,lh=innerHeight;addEventListener('resize',()=>{if(innerWidth===lw&&mob&&Math.abs(innerHeight-lh)<140)return;lw=innerWidth;lh=innerHeight;clearTimeout(rt);rt=setTimeout(()=>{mide();winK=-1;sucio=1},120)});
+let rt,lw=innerWidth,lh=innerHeight;addEventListener('resize',()=>{if(innerWidth===lw&&mob&&Math.abs(innerHeight-lh)<140)return;lw=innerWidth;lh=innerHeight;talla();winK=-1;sucio=1;clearTimeout(rt);rt=setTimeout(()=>{mide();winK=-1;sucio=1},120)});
 document.fonts?.ready.then(()=>{mide();winK=-1;sucio=1});
 }
 </script>
